@@ -10,7 +10,7 @@ const client = new Client({
     ]
 });
 
-const channelId = "1236139502083506270";
+const channelId = "1416096171520295103";
 const playerUID = 224752204;
 const season = 4;
 const mainEndpoint = "https://marvelrivalsapi.com/api/v1/player/"
@@ -66,8 +66,6 @@ const rivalsDataFetch = async (uid) => {
 client.once("clientReady", async () => {
     console.log("Logged in!!")
 
-    // const update = await requestDataUpdate(playerUID);
-
     const channel = await client.channels.fetch(channelId);
     const playerData = await rivalsDataFetch(playerUID)
 
@@ -75,9 +73,13 @@ client.once("clientReady", async () => {
         console.error("Channel not found");
     }
 
-    console.log("DATA: ", playerData);
+    setInterval(async () => {
+        const playerData = await rivalsDataFetch(playerUID)
 
-    await channel.send(`${playerData.name} is currently ${playerData.player.rank.rank}`);
+        await channel.send(`@everyone ${playerData.name} is currently ${playerData.player.rank.rank}`);
+
+        const update = await requestDataUpdate(playerUID);
+    }, 30 * 60 * 1000);
 })
 
 
